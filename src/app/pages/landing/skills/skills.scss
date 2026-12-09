@@ -156,10 +156,16 @@
   transition: all 0.3s ease;
 }
 
-.contact-btn:hover {
-  background-color: #5dce14;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(112, 230, 28, 0.4);
+@media (hover: hover) and (pointer: fine) {
+	.contact-btn:hover {
+		background-color: #5dce14;
+		transform: scale(1.03);
+		box-shadow: 0 8px 20px rgba(112, 230, 28, 0.4);
+	}
+
+	.contact-btn:active {
+		transform: scale(0.99);
+	}
 }
 
 .contact-btn:focus-visible {
@@ -330,4 +336,9 @@
   .skill-item:hover img {
     transform: none;
   }
+
+	.contact-btn {
+		transition: none;
+		transform: none !important;
+	}
 }

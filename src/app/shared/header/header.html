@@ -17,10 +17,10 @@
 
 		<div class="header-right">
 			<nav class="main-nav" [attr.aria-label]="'header.navigation.label' | translate">
-				<a routerLink="/" fragment="ueber-mich">{{ 'header.navigation.about' | translate }}</a>
-				<a routerLink="/" fragment="skills">{{ 'header.navigation.skills' | translate }}</a>
-				<a routerLink="/" fragment="meine-werke">{{ 'header.navigation.portfolio' | translate }}</a>
-				<a routerLink="/" fragment="contact">{{ 'header.navigation.contact' | translate }}</a>
+				<a routerLink="/" fragment="ueber-mich" [class.active]="activeSection === 'ueber-mich'" [attr.aria-current]="activeSection === 'ueber-mich' ? 'location' : null">{{ 'header.navigation.about' | translate }}</a>
+				<a routerLink="/" fragment="skills" [class.active]="activeSection === 'skills'" [attr.aria-current]="activeSection === 'skills' ? 'location' : null">{{ 'header.navigation.skills' | translate }}</a>
+				<a routerLink="/" fragment="meine-werke" [class.active]="activeSection === 'meine-werke'" [attr.aria-current]="activeSection === 'meine-werke' ? 'location' : null">{{ 'header.navigation.portfolio' | translate }}</a>
+				<a routerLink="/" fragment="contact" [class.active]="activeSection === 'contact'" [attr.aria-current]="activeSection === 'contact' ? 'location' : null">{{ 'header.navigation.contact' | translate }}</a>
 			</nav>
 
 			<div class="lang-buttons">
@@ -41,10 +41,10 @@
 		<div #mobileMenu id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true"
 			[attr.aria-label]="'header.mobile_menu.dialog_label' | translate">
 			<nav class="mobile-nav" [attr.aria-label]="'header.mobile_menu.navigation_label' | translate">
-				<a #firstMenuLink routerLink="/" fragment="ueber-mich" (click)="closeMenu()">{{ 'header.navigation.about' | translate }}</a>
-				<a routerLink="/" fragment="skills" (click)="closeMenu()">{{ 'header.navigation.skills' | translate }}</a>
-				<a routerLink="/" fragment="meine-werke" (click)="closeMenu()">{{ 'header.navigation.portfolio' | translate }}</a>
-				<a routerLink="/" fragment="contact" (click)="closeMenu()">{{ 'header.navigation.contact' | translate }}</a>
+				<a #firstMenuLink routerLink="/" fragment="ueber-mich" [class.active]="activeSection === 'ueber-mich'" [attr.aria-current]="activeSection === 'ueber-mich' ? 'location' : null" (click)="closeMenu()">{{ 'header.navigation.about' | translate }}</a>
+				<a routerLink="/" fragment="skills" [class.active]="activeSection === 'skills'" [attr.aria-current]="activeSection === 'skills' ? 'location' : null" (click)="closeMenu()">{{ 'header.navigation.skills' | translate }}</a>
+				<a routerLink="/" fragment="meine-werke" [class.active]="activeSection === 'meine-werke'" [attr.aria-current]="activeSection === 'meine-werke' ? 'location' : null" (click)="closeMenu()">{{ 'header.navigation.portfolio' | translate }}</a>
+				<a routerLink="/" fragment="contact" [class.active]="activeSection === 'contact'" [attr.aria-current]="activeSection === 'contact' ? 'location' : null" (click)="closeMenu()">{{ 'header.navigation.contact' | translate }}</a>
 			</nav>
 			<div class="mobile-lang" role="group"
 				[attr.aria-label]="'header.language.group_label' | translate">

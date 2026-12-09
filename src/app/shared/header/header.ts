@@ -1,6 +1,6 @@
 import { AfterViewChecked, Component, ElementRef, HostListener, inject, OnDestroy, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 type SupportedLanguage = 'de' | 'en';
@@ -21,8 +21,10 @@ export class Header implements AfterViewChecked, OnDestroy {
 
   menuOpen = false;
   currentLanguage: SupportedLanguage = 'de';
+  activeSection = '';
 
   private readonly translate = inject(TranslateService);
+  private readonly route = inject(ActivatedRoute);
   private scrollLockActive = false;
   private previousBodyOverflow = '';
   private previousBodyPaddingRight = '';
@@ -36,6 +38,9 @@ export class Header implements AfterViewChecked, OnDestroy {
   constructor() {
     this.translate.addLangs(['de', 'en']);
     this.setLanguage(this.getStoredLanguage(), false);
+    this.route.fragment.subscribe((fragment) => {
+      this.activeSection = fragment ?? '';
+    });
   }
 
   setLanguage(language: SupportedLanguage, persist = true): void {

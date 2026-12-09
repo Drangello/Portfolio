@@ -22,6 +22,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
+	transition: transform 0.25s ease, filter 0.25s ease;
 
   img {
     grid-area: 1 / 1;
@@ -42,6 +43,17 @@
     outline: 2px solid #70e61c;
     outline-offset: 3px;
   }
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.back-to-top:hover {
+		transform: scale(1.03);
+		filter: drop-shadow(0 4px 10px rgba(112, 230, 28, 0.25));
+	}
+
+	.back-to-top:active {
+		transform: scale(0.99);
+	}
 }
 
 .contact-heading {
@@ -239,18 +251,26 @@ button {
   font-size: 17px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-
-  &:hover:not(:disabled) {
-    background: #9747ff;
-    color: #fff;
-  }
+	transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.2s ease, color 0.2s ease;
 
   &:disabled {
     background: #d1d5db;
     opacity: 1;
     cursor: not-allowed;
   }
+}
+
+@media (hover: hover) and (pointer: fine) {
+	button:hover:not(:disabled) {
+		background: #9747ff;
+		color: #fff;
+		transform: scale(1.03);
+		box-shadow: 0 6px 16px rgba(112, 230, 28, 0.24);
+	}
+
+	button:active:not(:disabled) {
+		transform: scale(0.99);
+	}
 }
 
 :is(.checkbox-input, a, button):focus-visible {
@@ -383,6 +403,14 @@ button {
 @media (prefers-reduced-motion: no-preference) {
   .field-shake { animation: field-shake 300ms ease-out; }
   .send-success { display: inline-block; animation: send-success 400ms ease-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.back-to-top,
+	button {
+		transition: none;
+		transform: none !important;
+	}
 }
 
 @keyframes field-shake {

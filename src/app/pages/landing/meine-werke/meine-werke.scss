@@ -130,7 +130,7 @@
     font-size: 16px;
     cursor: pointer;
     text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+		transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
     &:focus-visible {
       outline: 3px solid currentColor;
@@ -142,20 +142,46 @@
     background: #9747ff;
     color: #fff;
 
-    &:hover {
-      background: #7f35d9;
-    }
   }
 
   .github {
     border: 2px solid #70e61c;
     color: #70e61c;
 
-    &:hover {
-      background: #70e61c;
-      color: #141D2F;
-    }
   }
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.project {
+		transition: scale 0.28s ease, box-shadow 0.28s ease;
+	}
+
+	.project:hover {
+		scale: 1.02;
+		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+	}
+
+	.project:active {
+		scale: 1;
+	}
+
+	.project .btn:hover {
+		transform: scale(1.03);
+		box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+	}
+
+	.project .live:hover {
+		background: #7f35d9;
+	}
+
+	.project .github:hover {
+		background: #70e61c;
+		color: #141D2F;
+	}
+
+	.project .btn:active {
+		transform: scale(0.99);
+	}
 }
 
 /* MOBILE */
@@ -282,6 +308,15 @@
   }
 
   .project:focus-within { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project,
+	.project .btn {
+		transition: none;
+		scale: 1;
+		transform: none !important;
+	}
 }
 
 @keyframes project-enter {

@@ -164,10 +164,19 @@
   font-size: 1.125rem;
   text-decoration: none;
   display: inline-block;
+	transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.2s ease;
 }
 
-.btn.talk:hover {
-  filter: brightness(0.95);
+@media (hover: hover) and (pointer: fine) {
+	.btn.talk:hover {
+		filter: brightness(0.95);
+		transform: scale(1.03);
+		box-shadow: 0 6px 16px rgba(112, 230, 28, 0.28);
+	}
+
+	.btn.talk:active {
+		transform: scale(0.99);
+	}
 }
 
 .btn.talk:focus-visible {
@@ -355,4 +364,9 @@
   .hero-socials img:hover {
     transform: none;
   }
+
+	.btn.talk {
+		transition: none;
+		transform: none !important;
+	}
 }
