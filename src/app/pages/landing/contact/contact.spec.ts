@@ -114,6 +114,22 @@ describe('Contact', () => {
     fixture.detectChanges();
   }
 
+  it('only renders the success notice after an explicit delivery acknowledgement', async () => {
+    await fillValidForm();
+    submitForm();
+    submitForm();
+    expect(element.querySelector('.send-success')).toBeNull();
+    httpTesting.expectOne(environment.contactApiUrl).flush({ status: 'pending' });
+    fixture.detectChanges();
+    expect(element.querySelector('.send-success')).toBeNull();
+    expect(element.querySelector('[role="alert"]')?.textContent).toContain('nicht versendet');
+
+    submitForm();
+    httpTesting.expectOne(environment.contactApiUrl).flush({ status: 'sent' });
+    fixture.detectChanges();
+    expect(element.querySelector('[role="status"] .send-success')?.textContent).toContain('erfolgreich');
+  });
+
   it('sends a valid form as a JSON POST request', async () => {
     await fillValidForm();
     submitForm();

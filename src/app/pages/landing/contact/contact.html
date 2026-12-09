@@ -45,6 +45,8 @@
           autocomplete="name"
           ngModel
           #name="ngModel"
+          #nameField
+          (blur)="name.invalid && shake(nameField)"
           required
           minlength="2"
           maxlength="100"
@@ -96,6 +98,8 @@
           autocomplete="email"
           ngModel
           #email="ngModel"
+          #emailField
+          (blur)="email.invalid && shake(emailField)"
           required
           email
           maxlength="254"
@@ -146,6 +150,8 @@
           autocomplete="off"
           ngModel
           #message="ngModel"
+          #messageField
+          (blur)="(message.invalid || !threeWords) && shake(messageField)"
           required
           maxlength="5000"
           (ngModelChange)="checkWords($event)"
@@ -194,6 +200,8 @@
             name="privacy"
             ngModel
             #privacy="ngModel"
+          #privacyField
+          (blur)="privacy.invalid && shake(privacyField)"
             required
             class="checkbox-input"
             aria-describedby="privacy-error"
@@ -231,7 +239,7 @@
       >
         <span *ngIf="isSubmitting()">{{ 'contact.status.sending' | translate }}</span>
         <span *ngIf="errorMessage()">{{ errorMessage() }}</span>
-        <span *ngIf="successMessage()">{{ successMessage() }}</span>
+        <span class="send-success" *ngIf="successMessage()">{{ successMessage() }}</span>
       </div>
     </form>
   </div>

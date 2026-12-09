@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { Component, ElementRef, inject, OnDestroy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -26,6 +26,7 @@ export class Contact implements OnDestroy {
   errorMessage = signal<string | null>(null);
   isSubmitting = signal(false);
   threeWords = false;
+  private readonly host = inject(ElementRef<HTMLElement>);
   private readonly http = inject(HttpClient);
   private readonly translate = inject(TranslateService);
   private successMessageSubscription?: Subscription;
@@ -44,6 +45,11 @@ export class Contact implements OnDestroy {
 
     if (form.invalid || !this.threeWords || !values.privacy) {
       form.control.markAllAsTouched();
+      for (const name of ['name', 'email', 'message', 'privacy']) {
+        if (form.controls[name]?.invalid || (name === 'message' && !this.threeWords)) {
+          this.shake(this.host.nativeElement.querySelector('#contact-' + name));
+        }
+      }
       this.setErrorMessage('contact.status.validation_error');
       return;
     }
@@ -58,7 +64,11 @@ export class Contact implements OnDestroy {
       .post<{ status: string }>(environment.contactApiUrl, { name, email, message, website })
       .pipe(finalize(() => this.isSubmitting.set(false)))
       .subscribe({
-        next: () => {
+        next: response => {
+          if (response?.status !== 'sent') {
+            this.setErrorMessage('contact.status.server_error');
+            return;
+          }
           this.setSuccessMessage('contact.status.success');
           form.resetForm();
           this.threeWords = false;
@@ -67,6 +77,16 @@ export class Contact implements OnDestroy {
           this.setErrorMessage(this.getErrorTranslationKey(error));
         },
       });
+  }
+
+  shake(field: HTMLElement | null): void {
+    if (!field || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    // Restart even when the same invalid field is submitted a second time.
+    if (field.classList.contains('field-shake')) {
+      field.classList.remove('field-shake');
+      void field.offsetWidth;
+    }
+    field.classList.add('field-shake');
   }
 
   checkWords(message: string | null | undefined): void {

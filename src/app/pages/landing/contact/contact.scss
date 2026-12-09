@@ -379,3 +379,20 @@ button {
     min-width: 0;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .field-shake { animation: field-shake 300ms ease-out; }
+  .send-success { display: inline-block; animation: send-success 400ms ease-out; }
+}
+
+@keyframes field-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  55% { transform: translateX(4px); }
+  80% { transform: translateX(-2px); }
+}
+
+@keyframes send-success {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
