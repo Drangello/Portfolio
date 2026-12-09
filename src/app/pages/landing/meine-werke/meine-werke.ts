@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, NgZone } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
@@ -8,5 +8,24 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrl: './meine-werke.scss',
 })
 export class MeineWerke {
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly zone = inject(NgZone);
+  private readonly destroyRef = inject(DestroyRef);
 
+  constructor() {
+    afterNextRender(() => this.zone.runOutsideAngular(() => {
+      if (typeof IntersectionObserver === 'undefined' ||
+          !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+      const observer = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          observer.unobserve(target);
+          target.classList.add('project-enter');
+        }
+      });
+      this.destroyRef.onDestroy(() => observer.disconnect());
+      for (const card of this.host.nativeElement.querySelectorAll('.project')) observer.observe(card);
+    }));
+  }
 }

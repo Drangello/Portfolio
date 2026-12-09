@@ -263,3 +263,28 @@
 .container { max-width: var(--content-width); }
 
 .project-image, .project-info { min-width: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .projects { overflow-x: clip; overflow-clip-margin: 4px; }
+
+  .project-enter {
+    --entry-x: -56px;
+    animation: project-enter 600ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .project-enter:nth-child(even) { --entry-x: 56px; }
+
+  @media (max-width: 950px) {
+    .project-enter, .project-enter:nth-child(even) {
+      --entry-x: 0px;
+      --entry-y: 24px;
+    }
+  }
+
+  .project:focus-within { animation: none; }
+}
+
+@keyframes project-enter {
+  from { opacity: 0; transform: translate(var(--entry-x), var(--entry-y, 0px)); }
+  to { opacity: 1; transform: none; }
+}
